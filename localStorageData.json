@@ -1,0 +1,216 @@
+{
+  "jashGrillsMenuItems": [
+    {
+      "id": 1,
+      "name": "Classic Beef Burger",
+      "category": "meat",
+      "description": "Juicy beef patty with lettuce, tomato, and our special sauce",
+      "price": 299,
+      "image": "https://embed.widencdn.net/img/beef/1akcqwmdqs/1120x630px/classic-beef-cheeseburgers-horizontal.tif?keep=c&u=nvwl20"
+    },
+    {
+      "id": 2,
+      "name": "Grilled Salmon",
+      "category": "seafood",
+      "description": "Fresh salmon fillet grilled to perfection with lemon butter sauce",
+      "price": 599,
+      "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 3,
+      "name": "Vegetable Skewers",
+      "category": "vegetarian",
+      "description": "Assorted fresh vegetables grilled with herbs and olive oil",
+      "price": 249,
+      "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 4,
+      "name": "Grilled Chicken Breast",
+      "category": "meat",
+      "description": "Tender chicken breast marinated in herbs and spices",
+      "price": 349,
+      "image": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 5,
+      "name": "Garlic Shrimp",
+      "category": "seafood",
+      "description": "Succulent shrimp grilled with garlic and parsley",
+      "price": 449,
+      "image": "https://images.unsplash.com/photo-1559715745-e1b33a271c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 6,
+      "name": "Portobello Mushroom Burger",
+      "category": "vegetarian",
+      "description": "Grilled portobello mushroom with roasted peppers and goat cheese",
+      "price": 279,
+      "image": "https://images.unsplash.com/photo-1525059696034-4967a7290021?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 7,
+      "name": "French Fries",
+      "category": "sides",
+      "description": "Crispy golden fries served with ketchup",
+      "price": 99,
+      "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 8,
+      "name": "Grilled Corn",
+      "category": "sides",
+      "description": "Sweet corn grilled with butter and spices",
+      "price": 79,
+      "image": "https://images.unsplash.com/photo-1570196918502-6c35c93d2d55?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 9,
+      "name": "Fresh Lemonade",
+      "category": "drinks",
+      "description": "Refreshing homemade lemonade",
+      "price": 89,
+      "image": "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 10,
+      "name": "Iced Tea",
+      "category": "drinks",
+      "description": "Chilled brewed tea with lemon",
+      "price": 79,
+      "image": "https://images.unsplash.com/photo-1597481499750-3e11b43f4e32?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 11,
+      "name": "Ribeye Steak",
+      "category": "meat",
+      "description": "Premium ribeye steak cooked to your preference",
+      "price": 899,
+      "image": "https://images.unsplash.com/photo-1546964124-0cce460f38ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 12,
+      "name": "Grilled Vegetable Platter",
+      "category": "vegetarian",
+      "description": "Assorted seasonal vegetables grilled with olive oil and herbs",
+      "price": 329,
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 13,
+      "name": "Bruschetta",
+      "category": "appetizers",
+      "description": "Toasted bread topped with fresh tomatoes, basil, and garlic",
+      "price": 199,
+      "image": "https://images.unsplash.com/photo-1572695157363-4a7a1f1d9674?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 14,
+      "name": "Loaded Potato Skins",
+      "category": "appetizers",
+      "description": "Crispy potato skins filled with cheese, bacon, and chives",
+      "price": 279,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 15,
+      "name": "BBQ Pork Ribs",
+      "category": "meat",
+      "description": "Fall-off-the-bone pork ribs glazed with smoky BBQ sauce",
+      "price": 699,
+      "image": "https://images.unsplash.com/photo-1546833996-1180aac43f2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 16,
+      "name": "Lamb Chops",
+      "category": "meat",
+      "description": "Tender grilled lamb chops with a mint rosemary glaze",
+      "price": 799,
+      "image": "https://images.unsplash.com/photo-1604503468506-66f13e1f4d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 17,
+      "name": "Grilled Calamari",
+      "category": "seafood",
+      "description": "Tender grilled squid with a squeeze of fresh lemon",
+      "price": 399,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 18,
+      "name": "Lobster Tail",
+      "category": "seafood",
+      "description": "Butterflied lobster tail grilled with garlic herb butter",
+      "price": 1299,
+      "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 19,
+      "name": "Halloumi & Peach Skewers",
+      "category": "vegetarian",
+      "description": "Grilled halloumi cheese and fresh peaches with a balsamic glaze",
+      "price": 319,
+      "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 20,
+      "name": "Quinoa Stuffed Bell Peppers",
+      "category": "vegetarian",
+      "description": "Colorful bell peppers stuffed with quinoa, black beans, and corn",
+      "price": 359,
+      "image": "https://images.unsplash.com/photo-1594489573260-2ea28efc44b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 21,
+      "name": "Creamy Coleslaw",
+      "category": "sides",
+      "description": "Classic creamy coleslaw with cabbage and carrots",
+      "price": 89,
+      "image": "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 22,
+      "name": "Garlic Bread",
+      "category": "sides",
+      "description": "Toasted bread with garlic butter and parsley",
+      "price": 119,
+      "image": "https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 23,
+      "name": "Mango Lassi",
+      "category": "drinks",
+      "description": "Sweet and creamy yogurt-based mango drink",
+      "price": 129,
+      "image": "https://images.unsplash.com/photo-1568724001336-2101ca5c6ba4?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 24,
+      "name": "Sparkling Water",
+      "category": "drinks",
+      "description": "Refreshing carbonated water with a slice of lime",
+      "price": 69,
+      "image": "https://www.shutterstock.com/image-photo/summer-refreshing-lemonade-drink-alcoholic-600nw-2146698043.jpg"
+    },
+    {
+      "id": 25,
+      "name": "Chocolate Lava Cake",
+      "category": "desserts",
+      "description": "Warm chocolate cake with a gooey molten center, served with ice cream",
+      "price": 249,
+      "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": 26,
+      "name": "Grilled Pineapple",
+      "category": "desserts",
+      "description": "Caramelized pineapple rings with a sprinkle of cinnamon and coconut",
+      "price": 179,
+      "image": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "jashGrillsUsers": [],
+  "jashGrillsOrders": [],
+  "jashGrillsUserFavorites": {},
+  "jashGrillsUserCarts": {}
+}

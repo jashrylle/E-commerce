@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Jash Grills</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 2rem;
+        }
+
+        .login-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .login-logo {
+            color: #e74c3c;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-logo i {
+            margin-right: 10px;
+        }
+
+        .login-content h2 {
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-content">
+            <div class="login-logo">
+                <i class="fas fa-fire"></i> Jash Grills
+            </div>
+            <h2>Welcome Back</h2>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="signin">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Sign In Form -->
+                <form class="auth-form active" id="signin-form">
+                    <div class="form-group">
+                        <label for="signin-email">Email</label>
+                        <input type="email" id="signin-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group password-group">
+                        <label for="signin-password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="signin-password" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="toggle-signin-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                    <div class="auth-switch">
+                        Don't have an account? <a href="#" data-tab="signup">Sign up here</a>
+                    </div>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <input type="tel" id="signup-phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group password-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="signup-password" placeholder="Create a password" required>
+                            <button type="button" class="toggle-password" id="toggle-signup-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group password-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+                            <button type="button" class="toggle-password" id="toggle-signup-confirm">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                    <div class="auth-switch">
+                        Already have an account? <a href="#" data-tab="signin">Sign in here</a>
+                    </div>
+                </form>
+            </div>
+
+            <a href="index.htm" class="back-home">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script src="initializeData.js"></script>
+    <script>
+        // Auth functionality for login page
+        document.addEventListener('DOMContentLoaded', function() {
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const authForms = document.querySelectorAll('.auth-form');
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            // Password toggle functionality
+            const togglePasswordButtons = document.querySelectorAll('.toggle-password');
+            togglePasswordButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+            });
+
+            // Switch tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+
+            // Switch forms via links
+            document.querySelectorAll('.auth-switch a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabName = e.target.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+
+            function switchAuthTab(tabName) {
+                // Update active tab
+                authTabs.forEach(tab => {
+                    tab.classList.toggle('active', tab.getAttribute('data-tab') === tabName);
+                });
+                
+                // Show active form
+                authForms.forEach(form => {
+                    form.classList.toggle('active', form.id === `${tabName}-form`);
+                });
+            }
+
+            // Form submissions
+            signinForm.addEventListener('submit', handleSignIn);
+            signupForm.addEventListener('submit', handleSignUp);
+
+            function handleSignIn(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('signin-email').value;
+                const password = document.getElementById('signin-password').value;
+                
+                const users = JSON.parse(localStorage.getItem('jashGrillsUsers') || '[]');
+                const user = users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    localStorage.setItem('jashGrillsCurrentUser', JSON.stringify(user));
+                    alert('Login successful! Redirecting...');
+                    window.location.href = 'index.htm';
+                } else {
+                    alert('Invalid email or password. Please try again.');
+                }
+            }
+
+            function handleSignUp(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const phone = document.getElementById('signup-phone').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm').value;
+                
+                // Validation
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match. Please try again.');
+                    return;
+                }
+                
+                const users = JSON.parse(localStorage.getItem('jashGrillsUsers') || '[]');
+                
+                // Check if user already exists
+                if (users.find(u => u.email === email)) {
+                    alert('An account with this email already exists. Please sign in instead.');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1,
+                    name,
+                    email,
+                    phone,
+                    password,
+                    joinDate: new Date().toLocaleDateString()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('jashGrillsUsers', JSON.stringify(users));
+                localStorage.setItem('jashGrillsCurrentUser', JSON.stringify(newUser));
+                
+                alert('Account created successfully! Redirecting...');
+                window.location.href = 'index.htm';
+                
+                // Clear form
+                signupForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>

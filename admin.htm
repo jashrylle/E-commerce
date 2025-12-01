@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Jash Grills</title>
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <div class="admin-logo">
+                    <i class="fas fa-fire"></i> Jash Grills - Admin Panel
+                </div>
+                <div class="admin-actions">
+                    <button class="admin-btn" id="back-to-site">
+                        <i class="fas fa-arrow-left"></i> Back to Site
+                    </button>
+                    <button class="admin-btn logout-btn" id="admin-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-nav">
+            <ul class="admin-nav-list">
+                <li><a href="#dashboard" class="admin-nav-link active" data-tab="dashboard">Dashboard</a></li>
+                <li><a href="#menu-management" class="admin-nav-link" data-tab="menu-management">Menu Management</a></li>
+                <li><a href="#orders" class="admin-nav-link" data-tab="orders">Orders</a></li>
+                <li><a href="#users" class="admin-nav-link" data-tab="users">Users</a></li>
+                <li><a href="#analytics" class="admin-nav-link" data-tab="analytics">Analytics</a></li>
+            </ul>
+        </nav>
+
+        <!-- Admin Content -->
+        <main class="admin-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="admin-tab active">
+                <h2 class="admin-section-title">Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-number" id="total-orders">0</h3>
+                            <p class="stat-label">Total Orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-number" id="total-menu-items">0</h3>
+                            <p class="stat-label">Menu Items</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-number" id="total-users">0</h3>
+                            <p class="stat-label">Registered Users</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-number">₱<span id="total-revenue">0</span></h3>
+                            <p class="stat-label">Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <div class="orders-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-orders-table">
+                                    <!-- Recent orders will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="add-menu-item">
+                                <i class="fas fa-plus"></i> Add Menu Item
+                            </button>
+                            <button class="action-btn" id="view-all-orders">
+                                <i class="fas fa-list"></i> View All Orders
+                            </button>
+                            <button class="action-btn" id="manage-users">
+                                <i class="fas fa-user-cog"></i> Manage Users
+                            </button>
+                            <button class="action-btn" id="generate-report">
+                                <i class="fas fa-chart-bar"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Menu Management Tab -->
+            <section id="menu-management" class="admin-tab">
+                <div class="tab-header">
+                    <h2 class="admin-section-title">Menu Management</h2>
+                    <button class="admin-primary-btn" id="add-new-item">
+                        <i class="fas fa-plus"></i> Add New Item
+                    </button>
+                </div>
+                
+                <div class="menu-items-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-items-table">
+                            <!-- Menu items will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Tab -->
+            <section id="orders" class="admin-tab">
+                <h2 class="admin-section-title">Order Management</h2>
+                
+                <!-- Search Container -->
+                <div class="order-search-container">
+                    <div class="filter-group">
+                        <label for="order-search">Search Orders:</label>
+                        <input type="text" id="order-search" placeholder="Search by order ID, customer name, or phone...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="order-status-filter">Filter by Status:</label>
+                        <select id="order-status-filter">
+                            <option value="all">All Orders</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="cooking">Cooking</option>
+                            <option value="ready">Ready for Pickup</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="order-date-filter">Filter by Date:</label>
+                        <input type="date" id="order-date-filter">
+                    </div>
+                    
+                    <button class="admin-secondary-btn" id="clear-filters">Clear Filters</button>
+                </div>
+                
+                <div class="orders-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-orders-table">
+                            <!-- All orders will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Tab -->
+            <section id="users" class="admin-tab">
+                <h2 class="admin-section-title">User Management</h2>
+                
+                <div class="users-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Join Date</th>
+                                <th>Orders</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table">
+                            <!-- Users will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="admin-tab">
+                <h2 class="admin-section-title">Analytics & Reports</h2>
+                
+                <div class="analytics-content">
+                    <div class="chart-container">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-placeholder">
+                            <canvas id="sales-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="report-actions">
+                        <h3>Generate Reports</h3>
+                        <div class="report-buttons">
+                            <button class="report-btn" id="daily-report">
+                                <i class="fas fa-file-alt"></i> Daily Report
+                            </button>
+                            <button class="report-btn" id="weekly-report">
+                                <i class="fas fa-file-alt"></i> Weekly Report
+                            </button>
+                            <button class="report-btn" id="monthly-report">
+                                <i class="fas fa-file-alt"></i> Monthly Report
+                            </button>
+                        </div>
+                        
+                        <div class="report-params">
+                            <div class="param-group">
+                                <label for="report-start-date">Start Date:</label>
+                                <input type="date" id="report-start-date">
+                            </div>
+                            
+                            <div class="param-group">
+                                <label for="report-end-date">End Date:</label>
+                                <input type="date" id="report-end-date">
+                            </div>
+                            
+                            <button class="admin-primary-btn" id="generate-custom-report">
+                                Generate Custom Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Menu Item Modal -->
+    <div class="admin-modal" id="menu-item-modal">
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h2 id="menu-modal-title">Add New Menu Item</h2>
+                <span class="close-modal" id="close-menu-modal">&times;</span>
+            </div>
+            <div class="admin-modal-body">
+                <form id="menu-item-form">
+                    <input type="hidden" id="menu-item-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="item-category">Category</label>
+                            <select id="item-category" required>
+                                <option value="">Select Category</option>
+                                <option value="meat">Meat</option>
+                                <option value="seafood">Seafood</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="sides">Sides</option>
+                                <option value="drinks">Drinks</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="item-description">Description</label>
+                        <textarea id="item-description" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-price">Price (₱)</label>
+                            <input type="number" id="item-price" min="0" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="item-image">Image URL</label>
+                            <input type="url" id="item-image" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-status">Status</label>
+                        <select id="item-status" required>
+                            <option value="available">Available</option>
+                            <option value="unavailable">Unavailable</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="admin-secondary-btn" id="cancel-menu-item">Cancel</button>
+                        <button type="submit" class="admin-primary-btn">Save Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="admin-modal" id="order-details-modal">
+        <div class="admin-modal-content large-modal">
+            <div class="admin-modal-header">
+                <h2>Order Details - <span id="order-details-id"></span></h2>
+                <span class="close-modal" id="close-order-modal">&times;</span>
+            </div>
+            <div class="admin-modal-body">
+                <div class="order-details-content">
+                    <div class="order-info">
+                        <h3>Order Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <strong>Customer:</strong> <span id="order-customer-name"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Phone:</strong> <span id="order-customer-phone"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Address:</strong> <span id="order-customer-address"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Payment Method:</strong> <span id="order-payment-method"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Order Date:</strong> <span id="order-date"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Status:</strong> 
+                                <select id="order-status-select">
+                                    <option value="pending">Pending</option>
+                                    <option value="confirmed">Confirmed</option>
+                                    <option value="cooking">Cooking</option>
+                                    <option value="ready">Ready for Pickup</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="status-history">
+                            <h4>Status History</h4>
+                            <div id="order-status-history">
+                                <!-- Status history will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        <h3>Order Items</h3>
+                        <table class="order-items-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-items-list">
+                                <!-- Order items will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                        <div class="order-total">
+                            <strong>Total: ₱<span id="order-total-amount"></span></strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="admin-secondary-btn" id="close-order-details">Close</button>
+                    <button class="admin-primary-btn" id="update-order-status">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
