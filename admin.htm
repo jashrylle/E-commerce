@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="admin.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="admin-container">
@@ -236,16 +237,100 @@
             <section id="analytics" class="admin-tab">
                 <h2 class="admin-section-title">Analytics & Reports</h2>
                 
-                <div class="analytics-content">
-                    <div class="chart-container">
-                        <h3>Sales Overview</h3>
-                        <div class="chart-placeholder">
-                            <canvas id="sales-chart" width="400" height="200"></canvas>
+                <!-- Analytics Cards -->
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <div class="analytics-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="analytics-content">
+                            <h3 class="analytics-value" id="today-revenue">₱0</h3>
+                            <p class="analytics-label">Today's Revenue</p>
                         </div>
                     </div>
                     
-                    <div class="report-actions">
-                        <h3>Generate Reports</h3>
+                    <div class="analytics-card">
+                        <div class="analytics-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="analytics-content">
+                            <h3 class="analytics-value" id="avg-order-value">₱0</h3>
+                            <p class="analytics-label">Avg. Order Value</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="analytics-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="analytics-content">
+                            <h3 class="analytics-value" id="new-customers">0</h3>
+                            <p class="analytics-label">New Customers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <div class="analytics-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="analytics-content">
+                            <h3 class="analytics-value" id="delivery-rate">0%</h3>
+                            <p class="analytics-label">Delivery Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chart Controls -->
+                <div class="chart-controls">
+                    <div class="chart-period-controls">
+                        <h4>Time Period:</h4>
+                        <div class="chart-period-buttons">
+                            <button class="chart-period-btn active" id="chart-weekly">Weekly</button>
+                            <button class="chart-period-btn" id="chart-monthly">Monthly</button>
+                            <button class="chart-period-btn" id="chart-yearly">Yearly</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-type-controls">
+                        <h4>Chart Type:</h4>
+                        <div class="chart-type-buttons">
+                            <button class="chart-type-btn active" id="chart-sales">Sales</button>
+                            <button class="chart-type-btn" id="chart-orders">Orders</button>
+                            <button class="chart-type-btn" id="chart-customers">Customers</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Charts Grid -->
+                <div class="charts-grid">
+                    <div class="chart-container large-chart">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="sales-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Top Categories</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Payment Methods</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="payment-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+                
+                <!-- Report Generation -->
+                <div class="report-section">
+                    <h3>Generate Reports</h3>
+                    <div class="report-controls">
                         <div class="report-buttons">
                             <button class="report-btn" id="daily-report">
                                 <i class="fas fa-file-alt"></i> Daily Report
@@ -258,20 +343,23 @@
                             </button>
                         </div>
                         
-                        <div class="report-params">
-                            <div class="param-group">
-                                <label for="report-start-date">Start Date:</label>
-                                <input type="date" id="report-start-date">
+                        <div class="custom-report">
+                            <h4>Custom Report</h4>
+                            <div class="report-date-inputs">
+                                <div class="date-input-group">
+                                    <label for="report-start-date">Start Date:</label>
+                                    <input type="date" id="report-start-date">
+                                </div>
+                                
+                                <div class="date-input-group">
+                                    <label for="report-end-date">End Date:</label>
+                                    <input type="date" id="report-end-date">
+                                </div>
+                                
+                                <button class="admin-primary-btn" id="generate-custom-report">
+                                    Generate Custom Report
+                                </button>
                             </div>
-                            
-                            <div class="param-group">
-                                <label for="report-end-date">End Date:</label>
-                                <input type="date" id="report-end-date">
-                            </div>
-                            
-                            <button class="admin-primary-btn" id="generate-custom-report">
-                                Generate Custom Report
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -305,6 +393,8 @@
                                 <option value="vegetarian">Vegetarian</option>
                                 <option value="sides">Sides</option>
                                 <option value="drinks">Drinks</option>
+                                <option value="appetizers">Appetizers</option>
+                                <option value="desserts">Desserts</option>
                             </select>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-/* admin.css */
+/* admin.css - Complete with Analytics Styles */
 
 /* Reset and Base Styles */
 * {
@@ -572,41 +572,178 @@ body {
     margin-top: 1.5rem;
 }
 
-/* Analytics */
-.analytics-content {
+/* Analytics Cards */
+.analytics-cards {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.analytics-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.analytics-card:nth-child(2) .analytics-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.analytics-card:nth-child(3) .analytics-icon {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.analytics-card:nth-child(4) .analytics-icon {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.analytics-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.analytics-label {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Chart Controls */
+.chart-controls {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 2rem;
 }
 
-.chart-container, .report-actions {
+.chart-period-controls, .chart-type-controls {
+    flex: 1;
+    min-width: 300px;
+}
+
+.chart-controls h4 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-size: 1rem;
+}
+
+.chart-period-buttons,
+.chart-type-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.chart-period-btn,
+.chart-type-btn {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    color: #555;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.chart-period-btn:hover,
+.chart-type-btn:hover {
+    background-color: #e9ecef;
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.chart-period-btn.active,
+.chart-type-btn.active {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+/* Charts Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.chart-container {
     background-color: white;
     border-radius: 10px;
     padding: 1.5rem;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
 }
 
-.chart-container h3, .report-actions h3 {
+.chart-container h3 {
     margin-bottom: 1rem;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.large-chart {
+    grid-column: 1 / -1;
+}
+
+.chart-wrapper {
+    height: 300px;
+    position: relative;
+}
+
+/* Report Section */
+.report-section {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.report-section h3 {
+    margin-bottom: 1.5rem;
     color: #2c3e50;
 }
 
-.chart-placeholder {
-    height: 300px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #f8f9fa;
-    border-radius: 5px;
-    border: 1px dashed #ddd;
-    color: #7f8c8d;
+.report-controls {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
 }
 
 .report-buttons {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    margin-bottom: 1.5rem;
 }
 
 .report-btn {
@@ -629,25 +766,32 @@ body {
     color: #3498db;
 }
 
-.report-params {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.custom-report h4 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    font-size: 1rem;
 }
 
-.param-group {
+.report-date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+.date-input-group {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.param-group label {
+.date-input-group label {
     font-weight: 500;
     font-size: 0.9rem;
     color: #555;
 }
 
-.param-group input {
+.date-input-group input {
     padding: 0.5rem;
     border: 1px solid #ddd;
     border-radius: 5px;
@@ -704,8 +848,18 @@ body {
 }
 
 /* Responsive Design */
+@media (max-width: 1200px) {
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .large-chart {
+        grid-column: 1;
+    }
+}
+
 @media (max-width: 1024px) {
-    .dashboard-content, .analytics-content {
+    .dashboard-content, .report-controls {
         grid-template-columns: 1fr;
     }
     
@@ -730,11 +884,11 @@ body {
         padding: 1rem;
     }
     
-    .stats-grid {
-        grid-template-columns: 1fr;
+    .stats-grid, .analytics-cards {
+        grid-template-columns: 1fr 1fr;
     }
     
-    .form-row {
+    .form-row, .report-date-inputs {
         grid-template-columns: 1fr;
     }
     
@@ -750,9 +904,27 @@ body {
     .admin-table th, .admin-table td {
         padding: 0.5rem;
     }
+    
+    .chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+    
+    .chart-period-controls, .chart-type-controls {
+        min-width: 100%;
+    }
+    
+    .report-controls {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 480px) {
+    .stats-grid, .analytics-cards {
+        grid-template-columns: 1fr;
+    }
+    
     .admin-modal-content {
         width: 95%;
         margin: 1rem;
@@ -764,5 +936,16 @@ body {
     
     .table-actions {
         flex-direction: column;
+    }
+    
+    .chart-period-buttons,
+    .chart-type-buttons {
+        flex-direction: column;
+    }
+    
+    .chart-period-btn,
+    .chart-type-btn {
+        width: 100%;
+        text-align: center;
     }
 }
